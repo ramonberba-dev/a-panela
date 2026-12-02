@@ -589,7 +589,7 @@ new IntersectionObserver(function(es){es.forEach(function(e){h.classList.toggle(
 /* compra só depois de assistir ao vídeo (85% do tempo assistido de verdade, sem pular) */
 var CHAVE_VIDEO="panela-video-visto";
 function videoVisto(){try{if(localStorage.getItem(CHAVE_VIDEO)==="1")return true}catch(e){} return window.__videoVisto===true}
-function liberarCompra(){try{localStorage.setItem(CHAVE_VIDEO,"1")}catch(e){} window.__videoVisto=true;document.documentElement.classList.add("liberado");}
+function liberarCompra(){try{window.panelaEvento&&window.panelaEvento("AssistiuVideo")}catch(e){}try{localStorage.setItem(CHAVE_VIDEO,"1")}catch(e){} window.__videoVisto=true;document.documentElement.classList.add("liberado");}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-ver-video]")){e.preventDefault();avisoVideo();}});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="entender/"]');if(a&&!videoVisto()){e.preventDefault();avisoVideo("Assista ao vídeo para desbloquear o botão.");}},true);
 function avisoVideo(msg){
@@ -626,5 +626,4 @@ function avisoVideo(msg){
 })();
 /* pagamento: só depois do aceite (o link vai na mensagem de aceite) */
 </script>
-
-
+<script src="pixel.js" defer></script>

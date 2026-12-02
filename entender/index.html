@@ -201,7 +201,7 @@ f1.addEventListener("submit",function(e){
   postar(API,d).then(function(j){
     TOKEN=j.token||""; HUB=d.hub; mostrarInvestimento(j.precos||{});
     f1.hidden=true; document.getElementById("cabeca").hidden=true;
-    var f2=document.getElementById("etapa2"); f2.hidden=false; window.scrollTo({top:0,behavior:"smooth"});
+    try{window.panelaEvento&&window.panelaEvento("Lead")}catch(e){} var f2=document.getElementById("etapa2"); f2.hidden=false; window.scrollTo({top:0,behavior:"smooth"});
   }).catch(function(err){ m1.textContent=err.message+" Tente de novo ou fale comigo no WhatsApp (21) 99658-8197."; b1.disabled=false; b1.textContent="Saiba o investimento"; });
 });
 
@@ -213,9 +213,10 @@ f2.addEventListener("submit",function(e){
   if(!d.faz_sentido||!d.percepcao||!d.plano||!d.forma){m2.textContent="Responda as quatro perguntas para confirmar.";return;}
   b2.disabled=true; b2.textContent="Confirmando…";
   postar(API+"/etapa2",d).then(function(){
-    montarAgenda(); f2.hidden=true; document.getElementById("confirmado").hidden=false; window.scrollTo({top:0,behavior:"smooth"});
+    try{window.panelaEvento&&window.panelaEvento("CompleteRegistration")}catch(e){} montarAgenda(); f2.hidden=true; document.getElementById("confirmado").hidden=false; window.scrollTo({top:0,behavior:"smooth"});
   }).catch(function(err){ m2.textContent=err.message+" Se continuar, fale comigo no WhatsApp (21) 99658-8197."; b2.disabled=false; b2.textContent="Confirmar minha vaga no Meet"; });
 });
 </script>
+<script src="../pixel.js" defer></script>
 </body>
 </html>
